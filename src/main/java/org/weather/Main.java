@@ -1,24 +1,24 @@
 package org.weather;
 
-import org.weather.rc_exploiter.ResourcesExploiter;
-import org.weather.workers.ThreadedWorkerWithSync;
+import org.weather.rc_exploiter.ResourcesExploiterWithLock;
+import org.weather.workers.ThreadedWorkerWithLock;
 
 public class Main {
     public static void main(String[] args) {
-        // Tạo tài nguyên chia sẻ
-        ResourcesExploiter resource = new ResourcesExploiter(0);
+        // Tạo tài nguyên chia sẻ với lock
+        ResourcesExploiterWithLock resource = new ResourcesExploiterWithLock(0);
 
-        // Tạo 3 worker có đồng bộ
-        ThreadedWorkerWithSync worker1 = new ThreadedWorkerWithSync(resource);
-        ThreadedWorkerWithSync worker2 = new ThreadedWorkerWithSync(resource);
-        ThreadedWorkerWithSync worker3 = new ThreadedWorkerWithSync(resource);
+        // Tạo 3 worker dùng lock
+        ThreadedWorkerWithLock worker1 = new ThreadedWorkerWithLock(resource);
+        ThreadedWorkerWithLock worker2 = new ThreadedWorkerWithLock(resource);
+        ThreadedWorkerWithLock worker3 = new ThreadedWorkerWithLock(resource);
 
         // Khởi động các luồng
         worker1.start();
         worker2.start();
         worker3.start();
 
-        // Chờ các luồng hoàn tất
+        // Chờ các luồng kết thúc
         try {
             worker1.join();
             worker2.join();
@@ -28,7 +28,8 @@ public class Main {
         }
 
         // In kết quả cuối cùng của rsc
-        System.out.println("Giá trị cuối cùng của rsc (có đồng bộ): " + resource.getRsc());
+        System.out.println("Giá trị cuối cùng của rsc (dùng Lock): " + resource.getRsc());
     }
 }
+
 
