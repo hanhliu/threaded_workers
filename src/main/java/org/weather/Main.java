@@ -1,19 +1,19 @@
 package org.weather;
 
 import org.weather.rc_exploiter.ResourcesExploiter;
-import org.weather.workers.ThreadedWorkerWithoutSync;
+import org.weather.workers.ThreadedWorkerWithSync;
 
 public class Main {
     public static void main(String[] args) {
         // Tạo tài nguyên chia sẻ
         ResourcesExploiter resource = new ResourcesExploiter(0);
 
-        // Tạo 3 worker
-        ThreadedWorkerWithoutSync worker1 = new ThreadedWorkerWithoutSync(resource);
-        ThreadedWorkerWithoutSync worker2 = new ThreadedWorkerWithoutSync(resource);
-        ThreadedWorkerWithoutSync worker3 = new ThreadedWorkerWithoutSync(resource);
+        // Tạo 3 worker có đồng bộ
+        ThreadedWorkerWithSync worker1 = new ThreadedWorkerWithSync(resource);
+        ThreadedWorkerWithSync worker2 = new ThreadedWorkerWithSync(resource);
+        ThreadedWorkerWithSync worker3 = new ThreadedWorkerWithSync(resource);
 
-        // Khởi động 3 luồng
+        // Khởi động các luồng
         worker1.start();
         worker2.start();
         worker3.start();
@@ -28,6 +28,7 @@ public class Main {
         }
 
         // In kết quả cuối cùng của rsc
-        System.out.println("Giá trị cuối cùng của rsc: " + resource.getRsc());
+        System.out.println("Giá trị cuối cùng của rsc (có đồng bộ): " + resource.getRsc());
     }
 }
+
